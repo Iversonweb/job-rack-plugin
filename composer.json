@@ -1,0 +1,63 @@
+{
+    "name"          : "iversonweb/job-rack-plugin",
+    "description"   : "WP Plugin for Job Rack.",
+    "type"          : "project",
+    "keywords"      : ["wordpress", "wp", "plugin", "job"],
+    "homepage"      : "https://github.com/iversonweb/job-rack-plugin",
+    "license"       : "GPL-2.0+",
+    "authors"       : [
+        {
+            "name": "Tobi Babatunde",
+            "email": "iversonweb98@gmail.com"
+        }
+    ],
+    "require"       : {
+        "php": ">=7.3",
+        "league/container": "5.x-dev"
+    },
+    "require-dev":{
+        "php": "^7.3 || ^8",
+        "brain/monkey": "^2.0@dev",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1",
+        "filp/whoops": "~2.0",
+        "php-mock/php-mock-phpunit": "dev-master",
+        "phpcompatibility/phpcompatibility-wp": "^2.0",
+        "phpunit/phpunit": "^5.7 || ^7 || ^8",
+        "raveren/kint": "~1.0",
+        "wp-coding-standards/wpcs": "dev-develop"
+    },
+    "autoload": {
+        "psr-4": {
+            "JobRackPlugin\\": "inc/"
+        }
+    },
+    "autoload-dev": {
+      "psr-4": {
+        "Tests\\": "Tests/"
+      }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.0-dev"
+        }
+    },
+    "config":{
+		"sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+	"scripts": {
+		"test-unit": "vendor/bin/phpunit --testsuite unit --colors=always --configuration \"Tests/Unit/phpunit.xml.dist\"",
+		"test-integration": "vendor/bin/phpunit --testsuite integration --colors=always --configuration \"Tests/Integration/phpunit.xml.dist\"",
+		"run-tests": [
+			"@test-unit",
+			"@test-integration"
+		],
+		"install-codestandards": "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run",
+		"phpcs": "phpcs --basepath=.",
+		"phpcs-changed": "./bin/phpcs-changed.sh",
+		"phpcs:fix": "phpcbf"
+	}
+}
